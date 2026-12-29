@@ -6,6 +6,36 @@ Navigateur académique en préparation, construit sur [Helium](https://github.co
 Academic browser in the making, based on Helium (GPL-3.0). Current step: building unmodified Helium
 (unsigned x64 packages, not released). OrbaScape is not affiliated with the Helium authors.
 
+## Ce que sera OrbaScape
+
+Un navigateur pour l'école et la recherche. Les réglages ci-dessous sont **proposés et pas encore essayés** ; ils ne sont **pas intégrés** à la compilation actuelle. Fichiers : [`reglages/`](reglages/) (utilisables avec Helium).
+
+| Domaine | Réglage prévu |
+|---|---|
+| Sécurité | HTTPS d'abord, TLS 1.2 minimum, DNS et filtrage de l'établissement respectés |
+| Aucune collecte | statistiques, suggestions, correcteur en ligne, synchronisation et comptes coupés |
+| Données personnelles | ni mots de passe ni formulaires enregistrés, cookies tiers bloqués sauf sites scolaires |
+| Permissions | position et notifications refusées, installation d'extensions interdite |
+| Postes partagés | tout est effacé à la fermeture |
+| Postes des élèves | blocage des IA génératives, réseaux sociaux, jeux, streaming, paris en ligne et contournements ; YouTube en mode restreint |
+
+La liste de blocage est indicative et incomplète : elle ne remplace pas le filtrage du réseau et ne vaut pas pour les autres navigateurs du poste. Cadre visé : RGPD et [doctrine technique du numérique pour l'éducation](https://doctrine-technique-numerique.forge.apps.education.fr/). Aucune certification.
+
+## What OrbaScape will be
+
+A browser for schools and research. The settings below are **proposed, not tested yet**, and **not built into** the current binaries. Files: [`reglages/`](reglages/) (they work on Helium).
+
+| Area | Planned setting |
+|---|---|
+| Security | HTTPS first, TLS 1.2 minimum, school DNS and filtering respected |
+| No data collection | metrics, suggestions, online spell check, sync and accounts turned off |
+| Personal data | no saved passwords or form data, third-party cookies blocked except school sites |
+| Permissions | location and notifications denied, extension installs blocked |
+| Shared computers | everything wiped on exit |
+| Student computers | generative AI, social networks, games, streaming, gambling and filter bypass blocked; YouTube restricted mode |
+
+The block list is indicative and incomplete: it does not replace network filtering and does not cover other browsers. Target framework: GDPR and the French education technical doctrine. No certification.
+
 ---
 
 # helium-windows
