@@ -1,3 +1,13 @@
+# OrbaScape
+
+Navigateur académique en préparation, construit sur [Helium](https://github.com/imputnet/helium) (GPL-3.0).
+Étape actuelle : compiler Helium **sans modification** (paquets x64 non signés, non publiés).
+
+Academic browser in the making, based on Helium (GPL-3.0). Current step: building unmodified Helium
+(unsigned x64 packages, not released). OrbaScape is not affiliated with the Helium authors.
+
+---
+
 # helium-windows
 
 Windows packaging for [Helium](https://github.com/imputnet/helium).
