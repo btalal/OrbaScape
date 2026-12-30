@@ -16,6 +16,8 @@ BASE = {
     "DefaultGeolocationSetting": 2, "DefaultNotificationsSetting": 2,
     "DefaultPopupsSetting": 2, "PopupsAllowedForUrls": SITES,
     "ExtensionInstallBlocklist": ["*"],
+    # Seule exception : Pix Companion, obligatoire pour la certification Pix.
+    "ExtensionInstallAllowlist": ["pgpjajcmfbfdmcgjlbiengidaknopaok"],
 }
 # A ajouter sur les postes partages : tout est efface a la fermeture.
 PARTAGE = {"ClearBrowsingDataOnExitList": ["browsing_history", "download_history", "cookies_and_other_site_data",

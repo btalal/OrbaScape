@@ -288,6 +288,39 @@ def orbaprof(tree):
          '    case IDR_UBLOCK_MANIFEST_JSON:\n    case IDR_ORBAPROF_MANIFEST_JSON:\n')
 
 
+# ---------------------------------------------------------------- Pix Companion (certification Pix)
+PIX = 'pgpjajcmfbfdmcgjlbiengidaknopaok'
+
+
+def pix(tree):
+    """Installee depuis le Chrome Web Store (extension officielle, non redistribuee) et mise a jour par lui."""
+    rel = 'chrome/browser/extensions/external_provider_impl.cc'
+    ancre = '  std::unique_ptr<ExternalProviderImpl> drive_migration_provider('
+    edit(tree, rel, ancre, '''  // OrbaScape : Pix Companion present par defaut.
+  class OrbaPixLoader : public ExternalLoader {
+   public:
+    void StartLoading() override {
+      base::DictValue entry;
+      entry.Set(ExternalProviderImpl::kExternalUpdateUrl,
+                extension_urls::GetWebstoreUpdateUrl().spec());
+      base::DictValue prefs;
+      prefs.Set("%s", std::move(entry));
+      LoadFinished(std::move(prefs));
+    }
+
+   private:
+    ~OrbaPixLoader() override = default;
+  };
+  auto orba_pix_provider = std::make_unique<ExternalProviderImpl>(
+      service, base::MakeRefCounted<OrbaPixLoader>(), profile,
+      ManifestLocation::kInternal, ManifestLocation::kInternal,
+      Extension::FROM_WEBSTORE | Extension::WAS_INSTALLED_BY_DEFAULT);
+  orba_pix_provider->set_auto_acknowledge(true);
+  provider_list->push_back(std::move(orba_pix_provider));
+
+''' % PIX + ancre, count=1)
+
+
 def apply(tree, helium_repo, copy_resources):
     tree = Path(tree)
     logo(helium_repo)
@@ -298,4 +331,5 @@ def apply(tree, helium_repo, copy_resources):
     natif(tree)
     pages(tree)
     orbaprof(tree)
+    pix(tree)
     print(f'OrbaScape : identite et theme appliques (OrbaProf {identifiant()})')

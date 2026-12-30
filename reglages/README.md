@@ -28,7 +28,7 @@ Windows : `HKLM\SOFTWARE\Policies\Helium` (clé lue dans les correctifs de Heliu
 | Mots de passe et formulaires non enregistrés | postes partagés |
 | Cookies tiers bloqués, sauf sites scolaires | les ressources ouvertes depuis l'ENT (GAR, LTI) peuvent en avoir besoin |
 | Position et notifications refusées, fenêtres surgissantes bloquées sauf sites scolaires | vie privée, Pronote |
-| Extensions interdites à l'installation | à assouplir par une liste autorisée |
+| Extensions interdites à l’installation | sauf Pix Companion (certification Pix) |
 
 ## À confirmer
 
