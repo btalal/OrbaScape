@@ -47,6 +47,13 @@ def icones(tree):
 
 
 # ---------------------------------------------------------------- nom
+def sans_entete(path, avant):
+    """La substitution ajoute une declaration XML ; certains outils (accueil de Helium) la refusent."""
+    if not avant.lstrip().startswith('<?xml'):
+        texte = re.sub(r'^<\?xml[^>]*\?>\s*', '', path.read_text(encoding='utf-8'))
+        path.write_text(texte, encoding='utf-8', newline='\n')
+
+
 def nom(tree):
     import name_substitution as ns
     import name_substitution_utils as util
@@ -55,11 +62,13 @@ def nom(tree):
     util.REPLACEMENT_REGEXES = [(re.compile(r'\bHelium\b(?![ -]services)'), 'OrbaScape')]
     fp_maps = []
     for path in ns.get_substitutable_files(tree, ['grd', 'grdp']):
-        if 'Helium' not in path.read_text(encoding='utf-8'):
+        avant = path.read_text(encoding='utf-8')
+        if 'Helium' not in avant:
             continue
         r = ns.substitute_grit_file((path, tree, False, False))
         if r:
             fp_maps.append(r)
+            sans_entete(path, avant)
     fp = util.merge_fp_maps(fp_maps)
     if not fp:
         raise RuntimeError('OrbaScape : aucun texte "Helium" trouve dans les fichiers grd')
