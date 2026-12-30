@@ -115,12 +115,16 @@ def couleurs(tree):
          remplace, regex=True)
     # Theme colore (et non gris) et sombre par defaut.
     edit(tree, 'chrome/browser/themes/theme_service.cc',
-         r'profile_->GetPrefs\(\)->SetBoolean\(prefs::kGrayscaleThemeEnabled,\s*true\);', ';', regex=True)
+         r'profile_->GetPrefs\(\)->SetBoolean\(prefs::kGrayscaleThemeEnabled,\s*true\);', '', regex=True)
     edit(tree, 'chrome/browser/themes/theme_service.cc',
          r'(prefs::kBrowserColorScheme,\s*std::to_underlying\(ThemeService::BrowserColorScheme::)kSystem',
          r'\1kDark', regex=True)
     # Menus : fond nuit, ligne choisie en verre, texte lavande. Ajoute en dernier pour l'emporter.
     mix = 'chrome/browser/ui/color/chrome_color_mixers.cc'
+    edit(tree, mix, '#include "ui/color/color_provider_utils.h"\n',
+         '#include "ui/color/color_id.h"\n#include "ui/color/color_mixer.h"\n'
+         '#include "ui/color/color_provider.h"\n#include "ui/color/color_provider_utils.h"\n'
+         '#include "ui/color/color_recipe.h"\n')
     edit(tree, mix, '''  if (key.app_controller) {
     key.app_controller->AddColorMixers(provider, key);
   }
@@ -143,16 +147,15 @@ def couleurs(tree):
 # ---------------------------------------------------------------- formes, gras et halo natifs
 def natif(tree):
     lp = 'ui/views/layout/layout_provider.cc'
-    edit(tree, lp, '''                                          const gfx::Size& size) const {
-  ShapeSysTokens token = GetShapeSysToken(id);''', '''                                          const gfx::Size& size) const {
-  // OrbaScape : coins arrondis des menus et des fenetres.
+    # Avant les rayons de Helium, pour l'emporter.
+    edit(tree, lp, '  if (const auto helium_radius = GetHeliumCornerRadius(id)) {', '''  // OrbaScape : coins arrondis des menus et des fenetres.
   if (id == ShapeContextTokens::kMenuRadius) {
     return 18;
   }
   if (id == ShapeContextTokens::kDialogRadius) {
     return 24;
   }
-  ShapeSysTokens token = GetShapeSysToken(id);''')
+  if (const auto helium_radius = GetHeliumCornerRadius(id)) {''')
 
     item = 'ui/views/controls/menu/menu_item_view.cc'
     edit(tree, item, 'const int title_width = gfx::GetStringWidth(title_, font_list);',
@@ -165,8 +168,9 @@ def natif(tree):
     edit(tree, ring, '''  paint.setColor(GetPaintColor(this, !invalid_));
   paint.setStrokeWidth(halo_thickness_);
   canvas->sk_canvas()->drawRRect(ring_rect, paint);''', '''  // OrbaScape : halo diffus de 20 anneaux exterieurs (theme Orba).
-  const SkColor base =
-      invalid_ ? SkColorSetRGB(0xFF, 0x5C, 0x93) : SkColorSetRGB(0x00, 0xE5, 0xFF);
+  const SkColor base = (invalid_ || color_id_.has_value())
+                           ? GetPaintColor(this, !invalid_)
+                           : SkColorSetRGB(0x00, 0xE5, 0xFF);
   constexpr float kStep = 6.0f / 20;
   paint.setStrokeWidth(kStep + 0.6f);
   for (int k = 1; k <= 20; ++k) {
@@ -296,6 +300,8 @@ def pix(tree):
     """Installee depuis le Chrome Web Store (extension officielle, non redistribuee) et mise a jour par lui."""
     rel = 'chrome/browser/extensions/external_provider_impl.cc'
     ancre = '  std::unique_ptr<ExternalProviderImpl> drive_migration_provider('
+    edit(tree, rel, '#include "base/values.h"\n',
+         '#include "base/values.h"\n#include "extensions/common/extension_urls.h"\n', count=1)
     edit(tree, rel, ancre, '''  // OrbaScape : Pix Companion present par defaut.
   class OrbaPixLoader : public ExternalLoader {
    public:
