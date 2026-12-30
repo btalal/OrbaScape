@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>OrbaScape</title>
+<style>
+@font-face{font-family:Orba;src:url(montserrat-500.ttf);font-weight:600}
+@font-face{font-family:Orba;src:url(montserrat-700.ttf);font-weight:700}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(#03092066,#030920b3),url(orba_bg.webp) center/cover #03091e;color:#fff;font:600 16px Orba,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+h1{margin:0}h1 img{display:block;width:min(640px,82vw)}
+form{position:relative;width:min(620px,80vw);transition:transform .17s}
+canvas{position:absolute;left:-12px;top:-12px;pointer-events:none;opacity:0;transition:opacity .17s}
+input{position:relative;width:100%;box-sizing:border-box;border:0;border-radius:40px;padding:18px 28px;font:600 18px Orba,sans-serif;color:#fff;background:#ffffff12;outline:0;transition:background .17s}
+input::placeholder{color:#fffc}
+form:hover,form:focus-within{transform:scale(1.06)}
+form:hover canvas,form:focus-within canvas{opacity:1}
+input:hover,input:focus{background:#ffffff33;color:#e6d4ff;font-weight:700}
+input:hover::placeholder,input:focus::placeholder{color:#e6d4ff}
+footer{position:fixed;bottom:14px;font-size:12px;color:#fffc}
+</style>
+<h1><img src="orbascape-nom.png" alt="OrbaScape"></h1>
+<form action="https://www.startpage.com/sp/search" method="get"><canvas></canvas><input name="query" placeholder="Rechercher avec Startpage" autocomplete="off" autofocus></form>
+<footer>Basé sur Helium · GPL-3.0</footer>
+<script src="newtab.js"></script>

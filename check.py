@@ -1,0 +1,20 @@
+"""Controle rapide : prepare les sources puis ne compile que ce qu'OrbaScape modifie."""
+import argparse
+
+import build
+from scripts import gn
+
+args = argparse.Namespace(tarball=True, arm=False, dev=False, sevenz_path='_use_registry', winrar_path='_use_registry')
+build.prepare_source(args)
+gn.write_args(False, False)
+gn.gen()
+SOURCES = (
+    'ui/color/ref_color_mixer.cc', 'ui/views/layout/layout_provider.cc', 'ui/views/controls/focus_ring.cc',
+    'ui/views/controls/menu/menu_item_view.cc', 'chrome/browser/ui/color/chrome_color_mixers.cc',
+    'chrome/browser/themes/theme_service.cc', 'chrome/browser/extensions/component_loader.cc',
+    'chrome/browser/extensions/component_extensions_allowlist/allowlist.cc',
+    'chrome/browser/extensions/chrome_component_extension_resource_manager.cc',
+)
+gn.autoninja(['third_party/orbaprof:orbaprof', 'ui/webui/resources', 'chrome/install_static:install_static']
+             + [f'../../{s}^' for s in SOURCES])
+print('OrbaScape : controle reussi')

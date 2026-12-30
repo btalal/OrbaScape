@@ -1,0 +1,27 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#03091E;color:#fff;font:500 14px Montserrat,"Segoe UI",sans-serif;user-select:none}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#cHl{mix-blend-mode:multiply}
+#cHl,#cInk,#cTool{pointer-events:none}
+#cVeil{cursor:crosshair}
+#bar,#menu{position:fixed;background:#F2050C26;background:rgba(5,12,38,.95);border-radius:20px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}
+body[data-side=left] #bar,body[data-side=right] #bar{top:8px;bottom:8px;flex-direction:column;align-content:center;justify-content:center}
+body[data-side=left] #bar{left:8px}body[data-side=right] #bar{right:8px}
+body[data-side=bottom] #bar{left:8px;right:8px;bottom:8px;justify-content:center}
+button{width:44px;height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font:inherit;display:grid;place-items:center;cursor:pointer;transition:transform .17s,box-shadow .17s}
+button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:hover,button:focus-visible{transform:scale(1.06);background:rgba(255,255,255,.2);box-shadow:0 0 12px 2px #00E5FF;color:#E6D4FF;outline:0;font-weight:700}
+button.on{background:linear-gradient(135deg,#0078FF,#4B3DFF)}
+button.dot i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+#count{width:44px;text-align:center;font-size:12px;align-self:center}
+#menu{z-index:3;flex-direction:column;top:50%;left:50%;transform:translate(-50%,-50%)}
+#menu[hidden],#home[hidden],#msg[hidden]{display:none}
+#menu button{width:240px}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:1;text-align:center}
+#home h1{margin:0;font-weight:500;letter-spacing:.9px}#home h1 span{color:#00E5FF}
+#home button{width:auto;padding:0 24px}
+#msg{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#4B3DFF;border-radius:14px;padding:10px 18px;z-index:4}
+#menu.swatches{flex-direction:row;width:292px;justify-content:center}
+#menu button.swatch{width:44px;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+#menu button.swatch.on{border:4px solid #00E5FF}
+#menu.swatches input{width:140px;height:44px;border:0;background:none;cursor:pointer}

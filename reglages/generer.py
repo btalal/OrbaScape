@@ -39,7 +39,7 @@ BLOCAGE = {
 ELEVES = {"URLBlocklist": [site for liste in BLOCAGE.values() for site in liste], "ForceYouTubeRestrict": 1}
 
 def reg(valeurs):
-    cle = r"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Helium"
+    cle = r"HKEY_LOCAL_MACHINE\SOFTWARE\Policies\OrbaScape"
     simples, listes = [], []
     for n, v in valeurs.items():
         if isinstance(v, list):

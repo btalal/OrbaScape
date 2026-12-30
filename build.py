@@ -108,6 +108,7 @@ def prepare_source(args):
 
     source.set_version()
     source.copy_resources()
+    source.orbascape()
     remoteexec.configure()
 
 

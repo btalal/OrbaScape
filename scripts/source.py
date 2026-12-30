@@ -125,3 +125,10 @@ def copy_resources():
                                (HELIUM_REPO / 'resources', 'helium_resources.txt')):
         generate_resources.generate_resources(resources / 'generate_resources.txt', resources)
         replace_resources.copy_resources(resources / listing, resources, SOURCE_TREE)
+
+
+def orbascape():
+    """Identite et theme OrbaScape, apres tous les patchs de Helium."""
+    sys.path.insert(0, str(ROOT_DIR / 'orbascape'))
+    import overlay
+    overlay.apply(SOURCE_TREE, HELIUM_REPO, copy_resources)
