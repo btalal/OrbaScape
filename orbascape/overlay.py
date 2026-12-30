@@ -197,20 +197,31 @@ FOND = '''
 '''
 BOUTON = '''
 /* OrbaScape : zoom, halo diffus, texte lavande en gras. */
-:host { transition: transform 170ms, box-shadow 170ms; }
-:host(:hover:not([disabled])), :host(:focus-visible) {
-  transform: scale(1.06);
-  color: #e6d4ff;
-  font-weight: 700;
+:host(*) {
+  transition: transform 170ms, box-shadow 170ms;
+}
+
+:host(:hover:not([disabled])),
+:host(:focus-visible) {
   box-shadow: 0 0 1px 1px #00e5ff66, 0 0 3px 2px #00e5ff47, 0 0 6px 3px #00e5ff30,
       0 0 9px 5px #00e5ff1c, 0 0 12px 7px #00e5ff0d;
+  color: #e6d4ff;
+  font-weight: 700;
+  transform: scale(1.06);
 }
 '''
 LIGNE = '''
 /* OrbaScape : cartes et lignes en verre. */
 @media (prefers-color-scheme: dark) {
-  .card { background: #ffffff12; border-radius: 16px; box-shadow: none; }
-  .cr-row[actionable]:hover, .list-item:hover, .dropdown-item:hover {
+  .card {
+    background: #ffffff12;
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  .cr-row[actionable]:hover,
+  .list-item:hover,
+  .dropdown-item:hover {
     background: #ffffff26;
     color: #e6d4ff;
     font-weight: 700;
