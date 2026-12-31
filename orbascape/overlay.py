@@ -347,6 +347,52 @@ def pix(tree):
 ''' % PIX + ancre, count=1)
 
 
+# ---------------------------------------------------------------- ecran du premier demarrage
+NOM = '''<script lang="ts">
+    import sombre from "../assets/orbascape-nom-sombre.png";
+    import clair from "../assets/orbascape-nom-clair.png";
+    let { height = "48px" }: { height?: string } = $props();
+</script>
+
+<picture>
+    <source media="(prefers-color-scheme: light)" srcset={clair} />
+    <img src={sombre} alt="OrbaScape" style:height />
+</picture>
+'''
+ICONE = '''<script lang="ts">
+    import icone from "../assets/orbascape.png";
+    let { height = "32px" }: { height?: string } = $props();
+</script>
+
+<img src={icone} alt="" style:height />
+'''
+
+
+def accueil(tree):
+    """L'ecran de Helium dessine son logo lui-meme : la substitution des noms ne le touche pas."""
+    racine = tree / 'components/helium_onboarding'
+    assets = racine / 'src/assets'
+    assets.mkdir(parents=True, exist_ok=True)
+    for f in (BRANDING / 'accueil').iterdir():
+        shutil.copyfile(f, assets / f.name)
+    shutil.copyfile(BRANDING / 'icones' / 'orbascape-128.png', assets / 'orbascape.png')
+    shutil.copyfile(BRANDING / 'icones' / 'orbascape-32.png', racine / 'public/favicon.png')
+    for nom_fichier, contenu in (('OrbaScapeNom.svelte', NOM), ('OrbaScapeIcone.svelte', ICONE)):
+        (racine / 'src/components' / nom_fichier).write_text(contenu, encoding='utf-8', newline='\n')
+    for page, composant, ancien, nouveau, fois in (
+            ('Welcome', 'OrbaScapeNom', '<HeliumLogo height=', '<OrbaScapeNom height=', 2),
+            ('Finish', 'OrbaScapeNom', '<HeliumLogo height=', '<OrbaScapeNom height=', 1),
+            ('HeliumServices', 'OrbaScapeIcone', 'Icon={HeliumLogo}', 'Icon={OrbaScapeIcone}', 1)):
+        rel = f'components/helium_onboarding/src/pages/{page}.svelte'
+        edit(tree, rel, '<script lang="ts">\n',
+             f'<script lang="ts">\n    import {composant} from "../components/{composant}.svelte";\n', count=1)
+        edit(tree, rel, ancien, nouveau)
+        if (tree / rel).read_text(encoding='utf-8').count(nouveau) != fois:
+            raise RuntimeError(f'OrbaScape : logo inattendu dans {rel}')
+    edit(tree, 'components/helium_onboarding/index.html', '<title>Helium Setup</title>',
+         '<title>OrbaScape Setup</title>')
+
+
 def apply(tree, helium_repo, copy_resources):
     tree = Path(tree)
     logo(helium_repo)
@@ -358,4 +404,5 @@ def apply(tree, helium_repo, copy_resources):
     pages(tree)
     orbaprof(tree)
     pix(tree)
+    accueil(tree)
     print(f'OrbaScape : identite et theme appliques (OrbaProf {identifiant()})')

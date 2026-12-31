@@ -18,7 +18,8 @@ def main():
         'chrome/browser/extensions/chrome_component_extension_resource_manager.cc',
     )
     # -k 0 : continuer apres une erreur pour les voir toutes d'un coup.
-    gn.autoninja(['-k', '0', 'third_party/orbaprof:orbaprof', 'ui/webui/resources', 'chrome/install_static:install_static_util']
+    gn.autoninja(['-k', '0', 'third_party/orbaprof:orbaprof', 'ui/webui/resources', 'chrome/install_static:install_static_util',
+                  'components/helium_onboarding:build']
                  + [f'../../{s}^' for s in SOURCES])
     print('OrbaScape : controle reussi')
 
