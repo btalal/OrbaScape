@@ -12,6 +12,7 @@
 
 ## Points forts
 
+- **Correcteur d'orthographe et de grammaire** intégré, **local** et **activé par défaut** (en cours d'intégration).
 - **OrbaProf** : un cours au format PDF, projeté et annoté au stylet, directement dans le navigateur.
 - **OrbaPass-Browser** : remplissage des identifiants depuis un coffre local, sans compte ni serveur.
 - **Pix Companion** présente par défaut, pour la certification Pix.
@@ -44,6 +45,25 @@ Ces garanties sont celles déclarées par Startpage, non vérifiées par nous. L
 Interface en français, anglais, espagnol, italien et arabe. Les fichiers restent sur le poste. Bibliothèques : PDF.js (Apache 2.0), pdf-lib (MIT).
 
 <p align="center"><img src="docs/captures/orbaprof.png" alt="OrbaProf : un cours PDF annoté" width="85%"></p>
+
+## Correcteur d'orthographe et de grammaire
+
+OrbaScape aura son correcteur, **intégré et activé par défaut** : il corrige les textes saisis sur les sites (messagerie, ENT, formulaires) **sans qu'aucun texte quitte le poste**.
+
+| Langue | Correction |
+|---|---|
+| Français | orthographe, grammaire et typographie, avec [Grammalecte](https://grammalecte.net) (GPL-3.0) |
+| Anglais | grammaire avec [Harper](https://writewithharper.com) (Apache 2.0), orthographe |
+| Espagnol, italien, arabe | orthographe seulement, par le correcteur de Chromium (aucun moteur de grammaire local trouvé) |
+
+- Fautes soulignées ; un clic propose les corrections, « Ignorer » ou « Ajouter au dictionnaire ».
+- Interrupteur général et « Sur ce site » dans la barre d'outils ; menu au thème Orba en 5 langues.
+- Les champs de mot de passe ne sont jamais lus.
+- Pas encore : Google Docs et éditeurs dessinés, PDF, reformulation.
+
+**État au 1er janvier 2027 :** essayé en extension chargée à la main ; **pas encore dans le navigateur compilé**. La règle permettant à l'établissement de l'interdire (examens) reste à faire.
+
+<p align="center"><img src="docs/captures/correcteur.png" alt="Correction d'une faute en français" width="85%"></p>
 
 ## Mots de passe
 
@@ -97,7 +117,7 @@ La liste de blocage est indicative et incomplète : elle ne remplace pas le filt
 
 - Windows x64, compilé sur GitHub Actions. **Aucune version n'est publiée.**
 - Essayé par l'auteur : nom, logo, thème, page d'accueil et OrbaProf. OrbaPass-Browser 0.4.1 est dans les sources ; le navigateur reste à recompiler avec elle et à essayer.
-- Prévu, pas encore fait : correcteur d'orthographe et de grammaire **local** (Grammalecte pour le français, Harper pour l'anglais, espagnol et italien), installateurs pour tous les comptes, Linux, Android.
+- Prévu, pas encore fait : installateurs pour tous les comptes, Linux, Android.
 
 ## Référentiels et sources consultés
 

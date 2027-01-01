@@ -14,6 +14,7 @@
 
 ## Highlights
 
+- Built-in **spelling and grammar checker**, **local** and **on by default** (integration in progress).
 - **OrbaProf**: project a PDF lesson and write on it with a pen, inside the browser.
 - **OrbaPass-Browser**: fill in logins from a local vault, no account, no server.
 - **Pix Companion** installed by default, for the French Pix digital skills certification.
@@ -46,6 +47,25 @@ These are Startpage's own statements, not verified by us. The **address bar** st
 Interface in French, English, Spanish, Italian and Arabic. Files stay on the computer. Libraries: PDF.js (Apache 2.0), pdf-lib (MIT).
 
 <p align="center"><img src="docs/captures/orbaprof.png" alt="OrbaProf: an annotated PDF lesson" width="85%"></p>
+
+## Spelling and grammar checker
+
+OrbaScape will ship its own checker, **built in and on by default**: it corrects text typed into websites (mail, school portal, forms) **without any text leaving the computer**.
+
+| Language | Checking |
+|---|---|
+| French | spelling, grammar and typography, with [Grammalecte](https://grammalecte.net) (GPL-3.0) |
+| English | grammar with [Harper](https://writewithharper.com) (Apache 2.0), spelling |
+| Spanish, Italian, Arabic | spelling only, through Chromium's checker (no local grammar engine found) |
+
+- Mistakes are underlined; a click offers corrections, "Ignore" or "Add to dictionary".
+- General and per-site switches in the toolbar; Orba-themed menu in 5 languages.
+- Password fields are never read.
+- Not yet: Google Docs and canvas editors, PDF, rewriting.
+
+**Status on 1 January 2027:** tried as a manually loaded extension; **not in the built browser yet**. The policy letting a school forbid it (exams) is still to be written.
+
+<p align="center"><img src="docs/captures/correcteur.png" alt="Correcting a French mistake" width="85%"></p>
 
 ## Passwords
 
@@ -99,7 +119,7 @@ The block list is indicative and incomplete: it does not replace network filteri
 
 - Windows x64, built on GitHub Actions. **No release yet.**
 - Tried by the author: name, logo, theme, home page and OrbaProf. OrbaPass-Browser 0.4.1 is in the sources; the browser still has to be rebuilt with it and tried.
-- Planned, not done: **local** spelling and grammar checker (Grammalecte, Harper), all-users installers, Linux, Android.
+- Planned, not done: all-users installers, Linux, Android.
 
 ## References consulted
 
