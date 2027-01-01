@@ -22,7 +22,7 @@ function dessiner() {
   const c = halo.getContext('2d');
   c.scale(d, d);
   const pas = (16 * 0.6) / 20;
-  c.lineWidth = pas + 1 / d; // comme Compose : +1 pixel d'ecran
+  c.lineWidth = 2 * pas; // meme proportion que sur la reference TV : halo diffus
   for (let k = 1; k <= 20; k++) {
     const e = pas * k - pas / 2, f = 1 - (k - 1) / 20;
     c.strokeStyle = `rgba(0,229,255,${0.42 * f * f})`;
