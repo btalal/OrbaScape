@@ -3,6 +3,7 @@
 ; the terms of the GPL-3.0 license that can be found in the LICENSE file.
 ;
 ; NSIS installer script for Helium browser.
+; Modified by Orba Tech (2027) for OrbaScape: product names, elevation for "all users".
 ; Wraps setup.exe + helium.7z with a GUI.
 ;
 ; Required defines (passed via makensis -D):
@@ -22,10 +23,10 @@
 !include "FileFunc.nsh"
 
 ; --- Product Information ---
-!define PRODUCT_NAME "Helium"
-!define PRODUCT_PUBLISHER "imput"
-!define PRODUCT_COMPANY_PATH "imput"
-!define PRODUCT_GUID "{FB68A146-637A-48C2-A0C4-1565DE45FEBD}"
+!define PRODUCT_NAME "OrbaScape"
+!define PRODUCT_PUBLISHER "Orba Tech"
+!define PRODUCT_COMPANY_PATH "OrbaTech"
+!define PRODUCT_GUID "{7C1E5B0A-2D4F-4E8B-9B61-3A0F6C2D8E41}"
 
 ; --- Installer Configuration ---
 Name "${PRODUCT_NAME} ${VERSION}"
@@ -135,6 +136,21 @@ Function InstallTypePageLeave
   ${Else}
     StrCpy $InstallType "system"
   ${EndIf}
+
+  ; "All users" needs administrator rights: ask Windows for them and restart.
+  ${If} $InstallType == "system"
+    UserInfo::GetAccountType
+    Pop $0
+    ${If} $0 != "Admin"
+      ClearErrors
+      ExecShell "runas" "$EXEPATH" "/SYSTEM"
+      ${If} ${Errors}
+        MessageBox MB_OK|MB_ICONEXCLAMATION "Administrator rights are required to install ${PRODUCT_NAME} for all users."
+        Abort
+      ${EndIf}
+      Quit
+    ${EndIf}
+  ${EndIf}
 FunctionEnd
 
 ; =============================================================================
@@ -200,13 +216,13 @@ Section "Install" SecInstall
   StrCpy $InstallFailed ""
 
   ; Extract setup files to temp directory
-  SetOutPath "$TEMP\helium_install"
+  SetOutPath "$TEMP\orbascape_install"
   DetailPrint "Extracting installation files..."
   File "${SETUP_EXE}"
   File /oname=helium.7z "${HELIUM_7Z}"
 
   ; Build setup.exe command line
-  StrCpy $0 '"$TEMP\helium_install\setup.exe" --install-archive="$TEMP\helium_install\helium.7z" --do-not-launch-chrome'
+  StrCpy $0 '"$TEMP\orbascape_install\setup.exe" --install-archive="$TEMP\orbascape_install\helium.7z" --do-not-launch-chrome'
 
   ${If} $InstallType == "system"
     StrCpy $0 '$0 --system-level'
@@ -311,9 +327,9 @@ Section "Install" SecInstall
 
   ; Clean up extracted files
   DetailPrint "Cleaning up..."
-  Delete "$TEMP\helium_install\setup.exe"
-  Delete "$TEMP\helium_install\helium.7z"
-  RMDir "$TEMP\helium_install"
+  Delete "$TEMP\orbascape_install\setup.exe"
+  Delete "$TEMP\orbascape_install\helium.7z"
+  RMDir "$TEMP\orbascape_install"
 
   ; Abort if installation failed (prevents finish page from showing success)
   ${If} $InstallFailed == "1"
@@ -327,7 +343,7 @@ SectionEnd
 
 Function LaunchHelium
   ${If} $InstallType == "system"
-    Exec '"$PROGRAMFILES64\${PRODUCT_COMPANY_PATH}\${PRODUCT_NAME}\Application\chrome.exe"'
+    Exec '"$WINDIR\explorer.exe" "$PROGRAMFILES64\${PRODUCT_COMPANY_PATH}\${PRODUCT_NAME}\Application\chrome.exe"'
   ${Else}
     Exec '"$LOCALAPPDATA\${PRODUCT_COMPANY_PATH}\${PRODUCT_NAME}\Application\chrome.exe"'
   ${EndIf}
