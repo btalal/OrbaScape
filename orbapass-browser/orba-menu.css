@@ -1,0 +1,9 @@
+
+/* Thème Orba : menu des identifiants, verre sans contour, marge autour des lignes pour que le halo ne soit pas rogné. */
+.kpxcAutocomplete-container { background: rgba(5,12,38,.97) !important; border: 0 !important; border-radius: 26px; padding: 2px; font-family: 'Montserrat', 'Segoe UI', sans-serif; }
+.kpxcAutocomplete-items { background: transparent !important; padding: 5px 11px; }
+.kpxcAutocomplete-item { background: rgba(255,255,255,.07) !important; border-radius: 14px; margin: 6px 0 !important; transition: background-color 170ms, box-shadow 170ms; }
+.kpxcAutocomplete-item * { background: transparent !important; }
+.kpxcAutocomplete-item:hover, .kpxcAutocomplete-item--active { background: rgba(255,255,255,.2) !important; color: #e6d4ff !important;
+  box-shadow: HALO !important; }
+.kpxcAutocomplete-item--active * { background: transparent !important; color: #e6d4ff !important; font-weight: 700; }

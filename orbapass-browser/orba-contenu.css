@@ -1,0 +1,15 @@
+
+/* Thème Orba : variables des fenêtres insérées dans les pages (claires et sombres). */
+:root, :host { --kpxc-background-color: rgba(5,12,38,.95) !important; --kpxc-card-background-color: rgba(5,12,38,.95) !important; --kpxc-card-header-color: rgba(5,12,38,.95) !important;
+  --kpxc-autocomplete-footer-color: #071336 !important; --kpxc-autocomplete-menu-border: 0 none !important; --kpxc-container-border: 0 none !important;
+  --kpxc-input-background-color: #13204a !important; --kpxc-input-border: 0 none !important; --kpxc-card-border-color: transparent !important;
+  --kpxc-input-main-border-color: transparent !important; --kpxc-text-color: #fff !important; --kpxc-lighter-text-color: rgba(255,255,255,.8) !important;
+  --kpxc-light-text-color: rgba(255,255,255,.6) !important; --kpxc-link-color: #00e5ff !important; --kpxc-link-hover-color: #e6d4ff !important;
+  --kpxc-table-hover-color: rgba(255,255,255,.2) !important; --kpxc-table-odd-color: rgba(255,255,255,.07) !important; }
+/* BOUTONS */
+
+/* Thème Orba : pilules de verre sans contour. */
+.kpxc-button { background-color: rgba(255,255,255,.12) !important; border: 0 !important; border-radius: 999px !important; color: #fff !important;
+  margin: .5em !important; transition: transform 170ms, box-shadow 170ms; }
+.kpxc-red-button { color: #ff5c93 !important; } .kpxc-orange-button { color: #cba0ff !important; }
+.kpxc-button:hover, .kpxc-button:focus-visible { background-color: rgba(255,255,255,.2) !important; color: #e6d4ff !important; font-weight: 700 !important; transform: scale(1.06); box-shadow: HALO !important; }
