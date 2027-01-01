@@ -56,14 +56,15 @@ Quatre langues par défaut : **français, anglais, espagnol et italien**.
 |---|---|
 | Français | orthographe, grammaire et typographie, avec [Grammalecte](https://grammalecte.net) (GPL-3.0) |
 | Anglais | grammaire avec [Harper](https://writewithharper.com) (Apache 2.0), orthographe |
-| Espagnol, italien, arabe | orthographe seulement, par le correcteur de Chromium (aucun moteur de grammaire local trouvé) |
+| Espagnol, italien | orthographe seulement, par le correcteur de Chromium (aucun moteur de grammaire local trouvé) |
+| Arabe | aucune correction : Chromium n'a pas de dictionnaire arabe |
 
 - Fautes soulignées ; un clic propose les corrections, « Ignorer » ou « Ajouter au dictionnaire ».
 - Interrupteur général et « Sur ce site » dans la barre d'outils ; menu au thème Orba en 5 langues.
 - Les champs de mot de passe ne sont jamais lus.
 - Pas encore : Google Docs et éditeurs dessinés, PDF, reformulation.
 
-**État au 1er janvier 2027 :** essayé en extension chargée à la main ; **pas encore dans le navigateur compilé**. La règle permettant à l'établissement de l'interdire (examens) reste à faire.
+**État au 1er janvier 2027 :** intégré aux sources d'OrbaScape ; **navigateur pas encore recompilé ni essayé avec lui**. Les dictionnaires d'orthographe (français, anglais, espagnol, italien) se téléchargent par les services Helium, que l'utilisateur doit activer (à vérifier après compilation). La règle permettant à l'établissement de l'interdire reste à essayer.
 
 <p align="center"><img src="docs/captures/correcteur.png" alt="Correction d'une faute en français" width="85%"></p>
 

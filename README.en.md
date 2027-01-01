@@ -58,14 +58,15 @@ Four languages by default: **French, English, Spanish and Italian**.
 |---|---|
 | French | spelling, grammar and typography, with [Grammalecte](https://grammalecte.net) (GPL-3.0) |
 | English | grammar with [Harper](https://writewithharper.com) (Apache 2.0), spelling |
-| Spanish, Italian, Arabic | spelling only, through Chromium's checker (no local grammar engine found) |
+| Spanish, Italian | spelling only, through Chromium's checker (no local grammar engine found) |
+| Arabic | no checking: Chromium has no Arabic dictionary |
 
 - Mistakes are underlined; a click offers corrections, "Ignore" or "Add to dictionary".
 - General and per-site switches in the toolbar; Orba-themed menu in 5 languages.
 - Password fields are never read.
 - Not yet: Google Docs and canvas editors, PDF, rewriting.
 
-**Status on 1 January 2027:** tried as a manually loaded extension; **not in the built browser yet**. The policy letting a school forbid it (exams) is still to be written.
+**Status on 1 January 2027:** merged into OrbaScape's sources; **the browser has not yet been rebuilt or tried with it**. The spelling dictionaries (French, English, Spanish, Italian) are downloaded through Helium services, which the user has to enable (to be checked after the build). The policy letting a school forbid it is still to be tried.
 
 <p align="center"><img src="docs/captures/correcteur.png" alt="Correcting a French mistake" width="85%"></p>
 
