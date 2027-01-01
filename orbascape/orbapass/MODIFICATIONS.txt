@@ -1,0 +1,4 @@
+OrbaPass-Browser est une version modifiée de KeePassXC-Browser 1.10.5.1 (© KeePassXC Team, GPL-3.0),
+https://github.com/keepassxreboot/keepassxc-browser. Modifications par Orba Tech, 2027-01-01 : nom, icônes, thème,
+hôte natif OrbaPass, retrait de la recherche de mise à jour. Détail : extension/construire.py.
+Ce projet n’est pas affilié à KeePassXC.

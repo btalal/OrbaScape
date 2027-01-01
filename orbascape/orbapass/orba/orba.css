@@ -1,0 +1,36 @@
+/* Thème Orba : verre sans contour, halo cyan, zoom 1,06 en 170 ms, texte lavande gras au survol et au clavier. */
+@font-face { font-family: 'Montserrat'; font-weight: 400 500; src: url('montserrat-500.ttf'); }
+@font-face { font-family: 'Montserrat'; font-weight: 600 800; src: url('montserrat-600.ttf'); }
+:root, [data-bs-theme] { color-scheme: dark; --bs-body-color: #fff; --bs-body-bg: #03091e; --bs-link-color: #00e5ff; --bs-link-color-rgb: 0,229,255;
+  --bs-link-hover-color: #e6d4ff; --bs-link-hover-color-rgb: 230,212,255; --kpxc-text-color: #fff; --kpxc-background-color: #03091e;
+  --kpxc-card-background-color: rgba(255,255,255,.07); --kpxc-card-header-color: rgba(255,255,255,.07); --kpxc-sidebar-background-color: rgba(255,255,255,.07);
+  --kpxc-input-background-color: rgba(255,255,255,.07); --kpxc-table-odd-color: rgba(255,255,255,.04); --kpxc-table-hover-color: rgba(255,255,255,.15);
+  --kpxc-lighter-text-color: rgba(255,255,255,.8); --kpxc-light-text-color: rgba(255,255,255,.6); --kpxc-link-color: #00e5ff; }
+html { background: #03091e url('orba_bg.jpg') center / cover fixed; }
+body { font-family: 'Montserrat', sans-serif !important; color: #fff !important; min-height: 100%;
+  background: linear-gradient(rgba(3,9,32,.4), rgba(3,9,32,.7)) fixed !important; }
+h1.orba-marque { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 500; letter-spacing: .9px; color: #fff; text-transform: none; margin: 4px 8px 12px; }
+.orba-marque img { width: 30px; height: 30px; } .orba-marque span { color: #00e5ff; margin-left: -8px; }
+.card, .modal-content, .alert, .sidebar { background: rgba(255,255,255,.07) !important; border: 0 !important; border-radius: 22px !important; color: #fff !important; box-shadow: none !important; }
+.modal-content { background: rgba(5,12,38,.95) !important; border-radius: 26px !important; }
+.card-header { background: transparent !important; border: 0 !important; color: #00e5ff !important; font-weight: 600; }
+.text-muted, .form-text { color: rgba(255,255,255,.8) !important; }
+.btn, .form-control, .form-select, .nav-link { border: 0 !important; color: #fff !important; background-color: rgba(255,255,255,.07) !important;
+  transition: transform 170ms, box-shadow 170ms, background-color 170ms; outline: 0 !important; }
+.btn, .nav-link { border-radius: 999px !important; font-weight: 600; margin: 5px 4px; }
+.form-control, .form-select { border-radius: 14px !important; margin: 5px 0; } .form-select option { background: #050c26; }
+.btn-primary, .btn-success, .nav-item.active .nav-link { background-color: rgba(255,255,255,.15) !important; color: #00e5ff !important; }
+.btn-danger { color: #ff5c93 !important; } .btn-warning { color: #cba0ff !important; }
+.btn:hover, .btn:focus-visible, .nav-link:hover, .nav-link:focus-visible { background-color: rgba(255,255,255,.2) !important; color: #e6d4ff !important;
+  font-weight: 700; transform: scale(1.06); box-shadow: 0 0 0 1px rgba(0,229,255,0.170),0 0 0 2px rgba(0,229,255,0.134),0 0 0 3px rgba(0,229,255,0.103),0 0 0 4px rgba(0,229,255,0.076),0 0 0 5px rgba(0,229,255,0.052),0 0 0 6px rgba(0,229,255,0.034),0 0 0 7px rgba(0,229,255,0.019),0 0 0 8px rgba(0,229,255,0.008),0 0 0 9px rgba(0,229,255,0.002) !important; position: relative; z-index: 2; }
+.form-control:hover, .form-control:focus, .form-select:hover, .form-select:focus { background-color: rgba(255,255,255,.2) !important; color: #e6d4ff !important; box-shadow: 0 0 0 1px rgba(0,229,255,0.170),0 0 0 2px rgba(0,229,255,0.134),0 0 0 3px rgba(0,229,255,0.103),0 0 0 4px rgba(0,229,255,0.076),0 0 0 5px rgba(0,229,255,0.052),0 0 0 6px rgba(0,229,255,0.034),0 0 0 7px rgba(0,229,255,0.019),0 0 0 8px rgba(0,229,255,0.008),0 0 0 9px rgba(0,229,255,0.002) !important; position: relative; z-index: 2; }
+.form-check-input { background-color: rgba(255,255,255,.15); border: 0; transition: box-shadow 170ms, transform 170ms; }
+.form-check-input:checked { background-color: #0078ff !important; }
+.form-check-input:hover, .form-check-input:focus-visible { transform: scale(1.06); box-shadow: 0 0 0 1px rgba(0,229,255,0.170),0 0 0 2px rgba(0,229,255,0.134),0 0 0 3px rgba(0,229,255,0.103),0 0 0 4px rgba(0,229,255,0.076),0 0 0 5px rgba(0,229,255,0.052),0 0 0 6px rgba(0,229,255,0.034),0 0 0 7px rgba(0,229,255,0.019),0 0 0 8px rgba(0,229,255,0.008),0 0 0 9px rgba(0,229,255,0.002) !important; }
+.table { --bs-table-bg: transparent; --bs-table-color: #fff; --bs-table-striped-color: #fff; --bs-table-hover-color: #e6d4ff; }
+.table td, .table th { border-color: rgba(255,255,255,.07) !important; }
+code, .bg-success, .bg-warning { background: transparent !important; color: #00e5ff !important; } code#error-message, code#database-error-message { color: #ff5c93 !important; }
+hr { border-color: rgba(255,255,255,.2); }
+.container { overflow: visible; }
+/* liens d'aide et de mise à jour de KeePassXC : sans objet ici */
+#getting-started-guide, #troubleshooting-guide, #update-available, .card:has(.checkUpdateKeePassXC) { display: none !important; }

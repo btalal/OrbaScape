@@ -1,0 +1,65 @@
+.kpxc-button {
+    background-color: #fff;
+    background-image: none !important;
+    border: 1px solid #ccc !important;
+    border-radius: .25em !important;
+    font-size: 12px !important;
+    font-family: 'Lato', sans-serif !important;
+    height: 28px !important;
+    margin: .2em !important;
+    padding: 1px 7px 2px !important;
+    text-wrap: nowrap;
+}
+
+.kpxc-white-button {
+    background-color: #f8f9fa !important;
+    border-color: #f8f9fa !important;
+    color: #212529 !important;
+}
+
+.kpxc-red-button {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #fff !important;
+}
+
+.kpxc-orange-button {
+    background-color: #ffc107 !important;
+    border-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+.kpxc-blue-button {
+    background-color: #007bff !important;
+    border-color: #007bff !important;
+    color: #fff !important;
+}
+
+.kpxc-green-button {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    color: #fff !important;
+}
+
+.kpxc-button:hover {
+    cursor: pointer !important;
+    filter: brightness(92%) !important;
+    transition: all .15s;
+}
+
+.kpxc-button:disabled, .kpxc-gray-button {
+    background-color: #777777 !important;
+    border-color: #444444 !important;
+    color: #fff !important;
+}
+
+.kpxc-button:disabled:hover {
+    background-color: #777777 !important;
+}
+
+
+/* Thème Orba : pilules de verre sans contour. */
+.kpxc-button { background-color: rgba(255,255,255,.12) !important; border: 0 !important; border-radius: 999px !important; color: #fff !important;
+  margin: .5em !important; transition: transform 170ms, box-shadow 170ms; }
+.kpxc-red-button { color: #ff5c93 !important; } .kpxc-orange-button { color: #cba0ff !important; }
+.kpxc-button:hover, .kpxc-button:focus-visible { background-color: rgba(255,255,255,.2) !important; color: #e6d4ff !important; font-weight: 700 !important; transform: scale(1.06); box-shadow: 0 0 0 1px rgba(0,229,255,0.170),0 0 0 2px rgba(0,229,255,0.134),0 0 0 3px rgba(0,229,255,0.103),0 0 0 4px rgba(0,229,255,0.076),0 0 0 5px rgba(0,229,255,0.052),0 0 0 6px rgba(0,229,255,0.034),0 0 0 7px rgba(0,229,255,0.019),0 0 0 8px rgba(0,229,255,0.008),0 0 0 9px rgba(0,229,255,0.002) !important; }
