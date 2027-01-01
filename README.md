@@ -12,7 +12,7 @@
 
 ## Points forts
 
-- **OrbaCorrecteur** : orthographe et grammaire, intégré, **local** et **activé par défaut** (en cours d'intégration).
+- **OrbaCorrecteur** : français, anglais, espagnol et italien par défaut (grammaire en français et en anglais), intégré, **local** et **activé par défaut** (en cours d'intégration).
 - **OrbaProf** : un cours au format PDF, projeté et annoté au stylet, directement dans le navigateur.
 - **OrbaPass-Browser** : remplissage des identifiants depuis un coffre local, sans compte ni serveur.
 - **Pix Companion** présente par défaut, pour la certification Pix.
@@ -49,6 +49,8 @@ Interface en français, anglais, espagnol, italien et arabe. Les fichiers resten
 ## OrbaCorrecteur : orthographe et grammaire
 
 OrbaScape aura son extension **OrbaCorrecteur**, **intégrée et activée par défaut** : elle corrige les textes saisis sur les sites (messagerie, ENT, formulaires) **sans qu'aucun texte quitte le poste**.
+
+Quatre langues par défaut : **français, anglais, espagnol et italien**.
 
 | Langue | Correction |
 |---|---|
