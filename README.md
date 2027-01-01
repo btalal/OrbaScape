@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/orbascape-banniere.png" alt="OrbaScape" width="100%"></p>
 <p align="center"><img src="orbascape/branding/icones/orbascape-128.png" alt="Logo OrbaScape" width="96"></p>
-<p align="center">![Windows x64](https://img.shields.io/badge/Windows_x64-00E5FF?style=flat-square&labelColor=0A1433) ![Base Helium](https://img.shields.io/badge/Base_Helium-0078FF?style=flat-square&labelColor=0A1433) ![GPL-3.0](https://img.shields.io/badge/GPL--3.0-4B3DFF?style=flat-square&labelColor=0A1433) ![En préparation](https://img.shields.io/badge/En_préparation-A64DFF?style=flat-square&labelColor=0A1433)</p>
+<p align="center"><img src="https://img.shields.io/badge/Windows_x64-00E5FF?style=flat-square&amp;labelColor=0A1433" alt="Windows x64"> <img src="https://img.shields.io/badge/Base_Helium-0078FF?style=flat-square&amp;labelColor=0A1433" alt="Base Helium"> <img src="https://img.shields.io/badge/GPL--3.0-4B3DFF?style=flat-square&amp;labelColor=0A1433" alt="GPL-3.0"> <img src="https://img.shields.io/badge/En_pr%C3%A9paration-A64DFF?style=flat-square&amp;labelColor=0A1433" alt="En préparation"></p>
 
 # OrbaScape
 
