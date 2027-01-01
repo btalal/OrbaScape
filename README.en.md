@@ -14,7 +14,7 @@
 
 ## Highlights
 
-- Built-in **spelling and grammar checker**, **local** and **on by default** (integration in progress).
+- **OrbaCorrecteur**: built-in spelling and grammar checker, **local** and **on by default** (integration in progress).
 - **OrbaProf**: project a PDF lesson and write on it with a pen, inside the browser.
 - **OrbaPass-Browser**: fill in logins from a local vault, no account, no server.
 - **Pix Companion** installed by default, for the French Pix digital skills certification.
@@ -48,9 +48,9 @@ Interface in French, English, Spanish, Italian and Arabic. Files stay on the com
 
 <p align="center"><img src="docs/captures/orbaprof.png" alt="OrbaProf: an annotated PDF lesson" width="85%"></p>
 
-## Spelling and grammar checker
+## OrbaCorrecteur: spelling and grammar
 
-OrbaScape will ship its own checker, **built in and on by default**: it corrects text typed into websites (mail, school portal, forms) **without any text leaving the computer**.
+OrbaScape will ship its own extension, **OrbaCorrecteur**, **built in and on by default**: it corrects text typed into websites (mail, school portal, forms) **without any text leaving the computer**.
 
 | Language | Checking |
 |---|---|
