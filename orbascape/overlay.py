@@ -313,40 +313,47 @@ def orbaprof(tree):
 
 
 # ---------------------------------------------------------------- OrbaPass-Browser integre
-def orbapass(tree):
-    """Extension d'OrbaPass (derivee de KeePassXC-Browser, GPL-3.0) : inactive tant que l'application est absente."""
-    dest = tree / 'third_party/orbapass'
-    shutil.copytree(ICI / 'orbapass', dest, dirs_exist_ok=True)
-    # Sa cle est deja dans son manifeste : l'identifiant doit rester celui qu'OrbaPass autorise.
+def integree(tree, nom_court, numero, libelle):
+    """Extension integree dont les textes sont traduits (_locales) et la cle deja dans le manifeste."""
+    maj = nom_court.upper()
+    symbole = 'k' + nom_court.capitalize() + 'Resources'
+    dest = tree / 'third_party' / nom_court
+    shutil.copytree(ICI / nom_court, dest, dirs_exist_ok=True)
     ident = identifiant(json.loads((dest / 'manifest.json').read_text(encoding='utf-8'))['key'])
     for f in ('BUILD.gn', 'generate_file_list.py'):
         text = (tree / 'third_party/ublock' / f).read_text(encoding='utf-8')
-        (dest / f).write_text(text.replace('ublock', 'orbapass'), encoding='utf-8', newline='\n')
+        (dest / f).write_text(text.replace('ublock', nom_court), encoding='utf-8', newline='\n')
 
-    edit(tree, 'tools/gritsettings/resource_ids.spec', r'("<\(SHARED_INTERMEDIATE_DIR\)/third_party/ublock/ublock_resources\.grd": \{)',
-         '"<(SHARED_INTERMEDIATE_DIR)/third_party/orbapass/orbapass_resources.grd": {\n'
-         '    "META": {"sizes": {"includes": [1000],}},\n    "includes": [2857],\n  },\n  \\1', regex=True)
+    def modifier(rel, ancre, texte, **options):
+        for cle, valeur in (('{nom_court}', nom_court), ('{symbole}', symbole), ('{maj}', maj),
+                            ('{numero}', str(numero)), ('{libelle}', libelle), ('{ident}', ident)):
+            texte = texte.replace(cle, valeur)
+        edit(tree, rel, ancre, texte, **options)
+
+    modifier('tools/gritsettings/resource_ids.spec', r'("<\(SHARED_INTERMEDIATE_DIR\)/third_party/ublock/ublock_resources\.grd": \{)',
+         '"<(SHARED_INTERMEDIATE_DIR)/third_party/{nom_court}/{nom_court}_resources.grd": {\n'
+         '    "META": {"sizes": {"includes": [1000],}},\n    "includes": [{numero}],\n  },\n  \\1', regex=True)
     ext = 'chrome/browser/extensions/'
-    edit(tree, ext + 'BUILD.gn', '    "//third_party/ublock",\n', '    "//third_party/orbapass",\n    "//third_party/ublock",\n')
+    modifier(ext + 'BUILD.gn', '    "//third_party/ublock",\n', '    "//third_party/{nom_court}",\n    "//third_party/ublock",\n')
     paks = 'chrome/chrome_paks.gni'
-    edit(tree, paks, '      "$root_gen_dir/third_party/ublock/resources/ublock_resources.pak",\n',
-         '      "$root_gen_dir/third_party/orbapass/resources/orbapass_resources.pak",\n'
+    modifier(paks, '      "$root_gen_dir/third_party/ublock/resources/ublock_resources.pak",\n',
+         '      "$root_gen_dir/third_party/{nom_court}/resources/{nom_court}_resources.pak",\n'
          '      "$root_gen_dir/third_party/ublock/resources/ublock_resources.pak",\n')
-    edit(tree, paks, '      "//third_party/ublock",\n', '      "//third_party/orbapass",\n      "//third_party/ublock",\n')
+    modifier(paks, '      "//third_party/ublock",\n', '      "//third_party/{nom_court}",\n      "//third_party/ublock",\n')
     man = ext + 'chrome_component_extension_resource_manager.cc'
-    edit(tree, man, '#include "third_party/ublock/resources/grit/ublock_resources_map.h"\n',
-         '#include "third_party/orbapass/resources/grit/orbapass_resources_map.h"\n'
+    modifier(man, '#include "third_party/ublock/resources/grit/ublock_resources_map.h"\n',
+         '#include "third_party/{nom_court}/resources/grit/{nom_court}_resources_map.h"\n'
          '#include "third_party/ublock/resources/grit/ublock_resources_map.h"\n')
-    edit(tree, man, '  AddComponentResourceEntries(kUblockResources);\n',
-         '  AddComponentResourceEntries(kUblockResources);\n  AddComponentResourceEntries(kOrbapassResources);\n')
+    modifier(man, '  AddComponentResourceEntries(kUblockResources);\n',
+         '  AddComponentResourceEntries(kUblockResources);\n  AddComponentResourceEntries({symbole});\n')
     loader = ext + 'component_loader.cc'
-    edit(tree, loader, '#include "third_party/ublock/resources/grit/ublock_resources.h"\n',
-         '#include "third_party/orbapass/resources/grit/orbapass_resources.h"\n'
+    modifier(loader, '#include "third_party/ublock/resources/grit/ublock_resources.h"\n',
+         '#include "third_party/{nom_court}/resources/grit/{nom_court}_resources.h"\n'
          '#include "third_party/ublock/resources/grit/ublock_resources.h"\n')
     # Ses textes sont traduits (_locales) : meme traitement que uBlock.
-    edit(tree, loader, '    AddUBlock();\n', """    AddUBlock();
-    Add(IDR_ORBAPASS_MANIFEST_JSON,
-        base::FilePath(FILE_PATH_LITERAL("orbapass")));
+    modifier(loader, '    AddUBlock();\n', """    AddUBlock();
+    Add(IDR_{maj}_MANIFEST_JSON,
+        base::FilePath(FILE_PATH_LITERAL("{nom_court}")));
     {
       ComponentExtensionInfo& info = component_extensions_.back();
       std::string error;
@@ -355,18 +362,38 @@ def orbapass(tree):
               extension_l10n_util::GzippedMessagesPermission::
                   kAllowForTrustedSource,
               &error, true)) {
-        LOG(ERROR) << "Failed to localize OrbaPass-Browser: " << error;
+        LOG(ERROR) << "Failed to localize {libelle}: " << error;
       }
     }
 """)
     allow = ext + 'component_extensions_allowlist/allowlist.cc'
-    edit(tree, allow, '#include "third_party/ublock/resources/grit/ublock_resources.h"\n',
-         '#include "third_party/orbapass/resources/grit/orbapass_resources.h"\n'
+    modifier(allow, '#include "third_party/ublock/resources/grit/ublock_resources.h"\n',
+         '#include "third_party/{nom_court}/resources/grit/{nom_court}_resources.h"\n'
          '#include "third_party/ublock/resources/grit/ublock_resources.h"\n')
-    edit(tree, allow, '      helium::kUBlockOriginComponentId,\n',
-         f'      helium::kUBlockOriginComponentId,\n      "{ident}",  // OrbaPass-Browser\n')
-    edit(tree, allow, '    case IDR_UBLOCK_MANIFEST_JSON:\n',
-         '    case IDR_UBLOCK_MANIFEST_JSON:\n    case IDR_ORBAPASS_MANIFEST_JSON:\n')
+    modifier(allow, '      helium::kUBlockOriginComponentId,\n',
+         '      helium::kUBlockOriginComponentId,\n      "{ident}",  // {libelle}\n')
+    modifier(allow, '    case IDR_UBLOCK_MANIFEST_JSON:\n',
+         '    case IDR_UBLOCK_MANIFEST_JSON:\n    case IDR_{maj}_MANIFEST_JSON:\n')
+
+
+def orbapass(tree):
+    """Extension d'OrbaPass (derivee de KeePassXC-Browser, GPL-3.0) : inactive tant que l'application est absente."""
+    integree(tree, 'orbapass', 2857, 'OrbaPass-Browser')
+
+
+def orbacorrecteur(tree):
+    """Correcteur local (Grammalecte et Harper) ; la regle Interdit permet de le couper."""
+    integree(tree, 'orbacorrecteur', 2858, 'OrbaCorrecteur')
+
+
+# ---------------------------------------------------------------- dictionnaires
+def dictionnaires(tree):
+    """Quatre langues par defaut pour le correcteur de Chromium : francais, anglais, espagnol, italien."""
+    rel = 'chrome/browser/spellchecker/spellcheck_factory.cc'
+    edit(tree, rel, '#include "build/build_config.h"\n', '#include "base/values.h"\n#include "build/build_config.h"\n')
+    edit(tree, rel, r'user_prefs->RegisterListPref\(spellcheck::prefs::kSpellCheckDictionaries\);',
+         'user_prefs->RegisterListPref(\n      spellcheck::prefs::kSpellCheckDictionaries,\n'
+         '      base::ListValue().Append("fr").Append("en-US").Append("es-ES").Append("it-IT"));', regex=True)
 
 
 # ---------------------------------------------------------------- Pix Companion (certification Pix)
@@ -468,6 +495,8 @@ def apply(tree, helium_repo, copy_resources):
     pages(tree)
     orbaprof(tree)
     orbapass(tree)
+    orbacorrecteur(tree)
+    dictionnaires(tree)
     pix(tree)
     recherche(tree)
     accueil(tree)

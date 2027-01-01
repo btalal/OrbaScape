@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_nom__",
+  "version": "0.0.2",
+  "description": "__MSG_description__",
+  "permissions": [
+    "offscreen",
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "fond.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "police.js",
+        "page.js"
+      ],
+      "all_frames": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "default_locale": "fr",
+  "icons": {
+    "16": "orba/logo.png",
+    "48": "orba/logo.png",
+    "128": "orba/logo.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_nom__",
+    "default_icon": "orba/logo.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzXwvjA0Nt0pj2HvcFtWiu2WeqHNR6TiU+QTGYPzQZ13mqhrRm0ldsbgD4J921ZmOMKWayc/c5cl3/ONLEMDorTyMelsbVAMjbQSQh0UXd5mxQ82o4h5oET3m/asBOJVe/lWzt6O5qXSb+UptHnbvNF0jfXc404RKLL+K7Lcp7cS4beDcmu9gVKDrqZ7qPPwqmTS0YosOBi0grevWkOGQR+zsqx+piuZdkpJRy+M6zfJ7GQKot5zrVrNdmje+0T3wUtsC7SYPSHPVL2wS6Zw+MNRcsSXhZSdfNzNcxO0lZUk2HNZtdk7NteqfTixx9QPMVakBIiNcCyl7U1rH3/vN9wIDAQAB",
+  "storage": {
+    "managed_schema": "regles.json"
+  }
+}

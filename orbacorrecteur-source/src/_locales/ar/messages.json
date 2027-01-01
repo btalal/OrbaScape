@@ -1,0 +1,38 @@
+{
+  "nom": {
+    "message": "OrbaCorrecteur"
+  },
+  "description": {
+    "message": "قواعد الفرنسية والإنجليزية على جهازك فقط."
+  },
+  "activer": {
+    "message": "المدقق مفعّل"
+  },
+  "surCeSite": {
+    "message": "في هذا الموقع"
+  },
+  "interdit": {
+    "message": "عطّلته مؤسستك."
+  },
+  "vider": {
+    "message": "إفراغ قاموسي"
+  },
+  "confirmerVider": {
+    "message": "هل تريد حذف كل الكلمات المضافة؟"
+  },
+  "local": {
+    "message": "نصوصك لا تغادر هذا الحاسوب أبدًا."
+  },
+  "motInconnu": {
+    "message": "كلمة غير معروفة"
+  },
+  "ignorer": {
+    "message": "تجاهل"
+  },
+  "ajouter": {
+    "message": "أضف إلى القاموس"
+  },
+  "supprimer": {
+    "message": "(حذف)"
+  }
+}

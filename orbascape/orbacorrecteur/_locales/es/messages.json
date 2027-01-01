@@ -1,0 +1,38 @@
+{
+  "nom": {
+    "message": "OrbaCorrecteur"
+  },
+  "description": {
+    "message": "Gramática francesa e inglesa, totalmente en tu PC."
+  },
+  "activer": {
+    "message": "Corrector activado"
+  },
+  "surCeSite": {
+    "message": "En este sitio"
+  },
+  "interdit": {
+    "message": "Desactivado por su centro."
+  },
+  "vider": {
+    "message": "Vaciar mi diccionario"
+  },
+  "confirmerVider": {
+    "message": "¿Eliminar todas las palabras añadidas?"
+  },
+  "local": {
+    "message": "Sus textos nunca salen de este equipo."
+  },
+  "motInconnu": {
+    "message": "Palabra desconocida"
+  },
+  "ignorer": {
+    "message": "Ignorar"
+  },
+  "ajouter": {
+    "message": "Añadir al diccionario"
+  },
+  "supprimer": {
+    "message": "(eliminar)"
+  }
+}

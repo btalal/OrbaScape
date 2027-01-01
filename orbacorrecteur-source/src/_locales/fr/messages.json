@@ -1,0 +1,38 @@
+{
+  "nom": {
+    "message": "OrbaCorrecteur"
+  },
+  "description": {
+    "message": "Grammaire du français et de l'anglais, entièrement sur le PC."
+  },
+  "activer": {
+    "message": "Correcteur activé"
+  },
+  "surCeSite": {
+    "message": "Sur ce site"
+  },
+  "interdit": {
+    "message": "Désactivé par votre établissement."
+  },
+  "vider": {
+    "message": "Vider mon dictionnaire"
+  },
+  "confirmerVider": {
+    "message": "Supprimer tous les mots ajoutés ?"
+  },
+  "local": {
+    "message": "Vos textes ne quittent jamais cet ordinateur."
+  },
+  "motInconnu": {
+    "message": "Mot inconnu"
+  },
+  "ignorer": {
+    "message": "Ignorer"
+  },
+  "ajouter": {
+    "message": "Ajouter au dictionnaire"
+  },
+  "supprimer": {
+    "message": "(supprimer)"
+  }
+}

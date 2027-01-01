@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "properties": {
+    "Interdit": { "type": "boolean", "title": "Interdire OrbaCorrecteur", "description": "Vrai : aucune correction, l'utilisateur ne peut pas la réactiver." }
+  }
+}

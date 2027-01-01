@@ -13,13 +13,14 @@ def main():
         'ui/color/ref_color_mixer.cc', 'ui/views/layout/layout_provider.cc', 'ui/views/controls/focus_ring.cc',
         'ui/views/controls/menu/menu_item_view.cc', 'chrome/browser/ui/color/chrome_color_mixers.cc',
         'components/search_engines/template_url_prepopulate_data.cc',
+        'chrome/browser/spellchecker/spellcheck_factory.cc',
         'chrome/browser/themes/theme_service.cc', 'chrome/browser/extensions/component_loader.cc',
         'chrome/browser/extensions/external_provider_impl.cc',
         'chrome/browser/extensions/component_extensions_allowlist/allowlist.cc',
         'chrome/browser/extensions/chrome_component_extension_resource_manager.cc',
     )
     # -k 0 : continuer apres une erreur pour les voir toutes d'un coup.
-    gn.autoninja(['-k', '0', 'third_party/orbaprof:orbaprof', 'third_party/orbapass:orbapass', 'ui/webui/resources', 'chrome/install_static:install_static_util',
+    gn.autoninja(['-k', '0', 'third_party/orbaprof:orbaprof', 'third_party/orbapass:orbapass', 'third_party/orbacorrecteur:orbacorrecteur', 'ui/webui/resources', 'chrome/install_static:install_static_util',
                   'components/helium_onboarding:build']
                  + [f'../../{s}^' for s in SOURCES])
     print('OrbaScape : controle reussi')
