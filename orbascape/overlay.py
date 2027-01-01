@@ -404,6 +404,13 @@ def pix(tree):
 ''' % PIX + ancre, count=1)
 
 
+# ---------------------------------------------------------------- moteur de recherche
+def recherche(tree):
+    """Startpage par defaut (Helium : DuckDuckGo). Les suggestions restent coupees, comme dans Helium."""
+    edit(tree, 'components/search_engines/template_url_prepopulate_data.cc',
+         r'duckduckgo\.id(,\s*/\*use_first_as_fallback=\*/true)', r'startpage.id\1', regex=True)
+
+
 # ---------------------------------------------------------------- ecran du premier demarrage
 NOM = '''<script lang="ts">
     import sombre from "../assets/orbascape-nom-sombre.png";
@@ -462,5 +469,6 @@ def apply(tree, helium_repo, copy_resources):
     orbaprof(tree)
     orbapass(tree)
     pix(tree)
+    recherche(tree)
     accueil(tree)
     print(f'OrbaScape : identite et theme appliques (OrbaProf {identifiant()})')

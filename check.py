@@ -12,6 +12,7 @@ def main():
     SOURCES = (
         'ui/color/ref_color_mixer.cc', 'ui/views/layout/layout_provider.cc', 'ui/views/controls/focus_ring.cc',
         'ui/views/controls/menu/menu_item_view.cc', 'chrome/browser/ui/color/chrome_color_mixers.cc',
+        'components/search_engines/template_url_prepopulate_data.cc',
         'chrome/browser/themes/theme_service.cc', 'chrome/browser/extensions/component_loader.cc',
         'chrome/browser/extensions/external_provider_impl.cc',
         'chrome/browser/extensions/component_extensions_allowlist/allowlist.cc',
