@@ -286,6 +286,7 @@ const initColorTheme = function(elem) {
 };
 
 const createStylesheet = function(file) {
+    orbaPolice();
     const stylesheet = document.createElement('link');
     stylesheet.setAttribute('rel', 'stylesheet');
     stylesheet.setAttribute('href', browser.runtime.getURL(file));

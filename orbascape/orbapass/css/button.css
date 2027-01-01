@@ -4,7 +4,7 @@
     border: 1px solid #ccc !important;
     border-radius: .25em !important;
     font-size: 12px !important;
-    font-family: 'Lato', sans-serif !important;
+    font-family: 'OrbaPass Montserrat', 'Segoe UI', sans-serif !important;
     height: 28px !important;
     margin: .2em !important;
     padding: 1px 7px 2px !important;
@@ -62,4 +62,4 @@
 .kpxc-button { background-color: rgba(255,255,255,.12) !important; border: 0 !important; border-radius: 999px !important; color: #fff !important;
   margin: .5em !important; transition: transform 170ms, box-shadow 170ms; }
 .kpxc-red-button { color: #ff5c93 !important; } .kpxc-orange-button { color: #cba0ff !important; }
-.kpxc-button:hover, .kpxc-button:focus-visible { background-color: rgba(255,255,255,.2) !important; color: #e6d4ff !important; font-weight: 700 !important; transform: scale(1.06); box-shadow: 0 0 0 1px rgba(0,229,255,0.170),0 0 0 2px rgba(0,229,255,0.134),0 0 0 3px rgba(0,229,255,0.103),0 0 0 4px rgba(0,229,255,0.076),0 0 0 5px rgba(0,229,255,0.052),0 0 0 6px rgba(0,229,255,0.034),0 0 0 7px rgba(0,229,255,0.019),0 0 0 8px rgba(0,229,255,0.008),0 0 0 9px rgba(0,229,255,0.002) !important; }
+.kpxc-button:hover, .kpxc-button:focus-visible { background-color: rgba(255,255,255,.2) !important; color: #e6d4ff !important; font-weight: 700 !important; transform: scale(1.06); box-shadow: 0 0 0 0.5px rgba(0,229,255,0.085),0 0 0 1px rgba(0,229,255,0.077),0 0 0 1.5px rgba(0,229,255,0.069),0 0 0 2px rgba(0,229,255,0.061),0 0 0 2.5px rgba(0,229,255,0.054),0 0 0 3px rgba(0,229,255,0.048),0 0 0 3.5px rgba(0,229,255,0.042),0 0 0 4px rgba(0,229,255,0.036),0 0 0 4.5px rgba(0,229,255,0.031),0 0 0 5px rgba(0,229,255,0.026),0 0 0 5.5px rgba(0,229,255,0.021),0 0 0 6px rgba(0,229,255,0.017),0 0 0 6.5px rgba(0,229,255,0.014),0 0 0 7px rgba(0,229,255,0.010),0 0 0 7.5px rgba(0,229,255,0.008),0 0 0 8px rgba(0,229,255,0.005),0 0 0 8.5px rgba(0,229,255,0.003),0 0 0 9px rgba(0,229,255,0.002),0 0 0 9.5px rgba(0,229,255,0.001),0 0 0 10px rgba(0,229,255,0.000) !important; }
