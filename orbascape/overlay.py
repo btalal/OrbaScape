@@ -459,6 +459,67 @@ ICONE = '''<script lang="ts">
 '''
 
 
+# Premier demarrage : seul OrbaPass est propose, deja integre (rien a installer depuis le Web Store).
+GESTIONNAIRE = '''<script lang="ts">
+    import { s } from "../lib/strings";
+    import { currentPage } from "../lib/onboarding-flow";
+    import PageHeader from "../components/PageHeader.svelte";
+    import IconLockStar from "../icons/tabler/IconLockStar.svelte";
+    import icone from "../assets/orbapass.png";
+
+    const textes: Record<string, [string, string]> = {
+        fr: ["OrbaPass est déjà intégré à OrbaScape.",
+             "Vos mots de passe restent dans un coffre chiffré sur ce PC, sans compte ni serveur. Ouvrez l'application OrbaPass, puis cliquez sur « Se connecter » dans l'extension."],
+        en: ["OrbaPass is already built into OrbaScape.",
+             "Your passwords stay in an encrypted vault on this computer, with no account and no server. Open the OrbaPass app, then click “Connect” in the extension."],
+        es: ["OrbaPass ya está integrado en OrbaScape.",
+             "Sus contraseñas se guardan en una caja fuerte cifrada en este equipo, sin cuenta ni servidor. Abra la aplicación OrbaPass y pulse «Conectar» en la extensión."],
+        it: ["OrbaPass è già integrato in OrbaScape.",
+             "Le password restano in una cassaforte cifrata su questo computer, senza account né server. Apra l'applicazione OrbaPass, poi prema «Connetti» nell'estensione."],
+        ar: ["OrbaPass مدمج مسبقًا في OrbaScape.",
+             "تبقى كلمات مرورك في خزنة مشفرة على هذا الحاسوب، دون حساب أو خادم. افتح تطبيق OrbaPass ثم اضغط «اتصال» في الإضافة."],
+    };
+    const [sousTitre, description] = textes[navigator.language.slice(0, 2)] ?? textes.en;
+    const visible = $derived($currentPage === "PasswordManager");
+</script>
+
+<div id="password-manager-page" class="onboarding-page" class:visible>
+    <div id="password-manager-page-container" class="scrollable-page">
+        <PageHeader title={s.password.title} subtitle={sousTitre} Icon={IconLockStar} />
+
+        <div class="page-content">
+            <div class="orbapass" dir="auto">
+                <img src={icone} alt="" width="42" height="42" />
+                <div>
+                    <h4>OrbaPass</h4>
+                    <p>{description}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-content {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .orbapass {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        text-align: start;
+        max-width: 560px;
+        padding: 20px;
+        border-radius: 16px;
+        background-color: var(--helium-elevated-5);
+    }
+</style>
+'''
+
+
 def accueil(tree):
     """L'ecran de Helium dessine son logo lui-meme : la substitution des noms ne le touche pas."""
     racine = tree / 'components/helium_onboarding'
@@ -480,6 +541,11 @@ def accueil(tree):
         edit(tree, rel, ancien, nouveau)
         if (tree / rel).read_text(encoding='utf-8').count(nouveau) != fois:
             raise RuntimeError(f'OrbaScape : logo inattendu dans {rel}')
+    page = racine / 'src/pages/PasswordManager.svelte'
+    if 'PasswordManagerOption' not in page.read_text(encoding='utf-8'):
+        raise RuntimeError('OrbaScape : page des gestionnaires de mots de passe inattendue')
+    page.write_text(GESTIONNAIRE, encoding='utf-8', newline='\n')
+    shutil.copyfile(ICI / 'orbapass' / 'icons' / 'orba_96.png', assets / 'orbapass.png')
     edit(tree, 'components/helium_onboarding/index.html', '<title>Helium Setup</title>',
          '<title>OrbaScape Setup</title>')
 
