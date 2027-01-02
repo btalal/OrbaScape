@@ -12,7 +12,7 @@
 
 ## Points forts
 
-- **OrbaCorrecteur** : français, anglais, espagnol et italien par défaut (grammaire en français et en anglais), intégré, **local** et **activé par défaut** (en cours d'intégration).
+- **OrbaCorrecteur** : français, anglais, espagnol et italien par défaut (grammaire en français et en anglais), intégré, **local** et **activé par défaut** (aucune version publiée pour l'instant).
 - **OrbaProf** : un cours au format PDF, projeté et annoté au stylet, directement dans le navigateur.
 - **OrbaPass-Browser** : remplissage des identifiants depuis un coffre local, sans compte ni serveur.
 - **Pix Companion** présente par défaut, pour la certification Pix.
@@ -30,7 +30,7 @@ Le champ de la **page d'accueil** cherche avec [Startpage](https://www.startpage
 - éditeur aux Pays-Bas, soumis au RGPD, serveurs dans l'Union européenne pour les visiteurs européens ;
 - **Anonymous View** permet d'ouvrir un résultat sans se présenter au site visité.
 
-Ces garanties sont celles déclarées par Startpage, non vérifiées par nous. La **barre d'adresse** utilise encore DuckDuckGo (réglage hérité de Helium), modifiable dans les paramètres.
+Ces garanties sont celles déclarées par Startpage, non vérifiées par nous. La **barre d'adresse** utilise aussi Startpage par défaut sur un profil neuf ; le moteur reste modifiable dans les paramètres.
 
 ## OrbaProf, le mode cours
 
@@ -48,7 +48,7 @@ Interface en français, anglais, espagnol, italien et arabe. Les fichiers resten
 
 ## OrbaCorrecteur : orthographe et grammaire
 
-OrbaScape aura son extension **OrbaCorrecteur**, **intégrée et activée par défaut** : elle corrige les textes saisis sur les sites (messagerie, ENT, formulaires) **sans qu'aucun texte quitte le poste**.
+OrbaScape a son extension **OrbaCorrecteur**, **intégrée et activée par défaut** : elle corrige les textes saisis sur les sites (messagerie, ENT, formulaires) **sans qu'aucun texte quitte le poste**.
 
 Quatre langues par défaut : **français, anglais, espagnol et italien**.
 
@@ -64,7 +64,7 @@ Quatre langues par défaut : **français, anglais, espagnol et italien**.
 - Les champs de mot de passe ne sont jamais lus.
 - Pas encore : Google Docs et éditeurs dessinés, PDF, reformulation.
 
-**État au 1er janvier 2027 :** intégré aux sources d'OrbaScape ; **navigateur pas encore recompilé ni essayé avec lui**. Les dictionnaires d'orthographe (français, anglais, espagnol, italien) se téléchargent par les services Helium, que l'utilisateur doit activer (à vérifier après compilation). La règle permettant à l'établissement de l'interdire reste à essayer.
+**État au 1er janvier 2027 :** intégré au navigateur compilé, où il démarre (essai automatique sans écran) ; **corrections pas encore vérifiées à l'écran dans cette version, et aucune version publiée**. Les dictionnaires d'orthographe (français, anglais, espagnol, italien) se téléchargent par les services Helium, que l'utilisateur doit activer (à vérifier après compilation). La règle permettant à l'établissement de l'interdire reste à essayer.
 
 <p align="center"><img src="docs/captures/correcteur.png" alt="Correction d'une faute en français" width="85%"></p>
 

@@ -14,7 +14,7 @@
 
 ## Highlights
 
-- **OrbaCorrecteur**: French, English, Spanish and Italian by default (grammar in French and English), built-in, **local** and **on by default** (integration in progress).
+- **OrbaCorrecteur**: French, English, Spanish and Italian by default (grammar in French and English), built-in, **local** and **on by default** (no release yet).
 - **OrbaProf**: project a PDF lesson and write on it with a pen, inside the browser.
 - **OrbaPass-Browser**: fill in logins from a local vault, no account, no server.
 - **Pix Companion** installed by default, for the French Pix digital skills certification.
@@ -32,7 +32,7 @@ The **home page** search box uses [Startpage](https://www.startpage.com). Accord
 - Dutch company, subject to GDPR, EU servers for European visitors;
 - **Anonymous View** opens a result without introducing you to the visited site.
 
-These are Startpage's own statements, not verified by us. The **address bar** still uses DuckDuckGo (inherited from Helium); you can change it in the settings.
+These are Startpage's own statements, not verified by us. The **address bar** also uses Startpage by default on a new profile; you can change the engine in the settings.
 
 ## OrbaProf, class mode
 
@@ -50,7 +50,7 @@ Interface in French, English, Spanish, Italian and Arabic. Files stay on the com
 
 ## OrbaCorrecteur: spelling and grammar
 
-OrbaScape will ship its own extension, **OrbaCorrecteur**, **built in and on by default**: it corrects text typed into websites (mail, school portal, forms) **without any text leaving the computer**.
+OrbaScape has its own extension, **OrbaCorrecteur**, **built in and on by default**: it corrects text typed into websites (mail, school portal, forms) **without any text leaving the computer**.
 
 Four languages by default: **French, English, Spanish and Italian**.
 
@@ -66,7 +66,7 @@ Four languages by default: **French, English, Spanish and Italian**.
 - Password fields are never read.
 - Not yet: Google Docs and canvas editors, PDF, rewriting.
 
-**Status on 1 January 2027:** merged into OrbaScape's sources; **the browser has not yet been rebuilt or tried with it**. The spelling dictionaries (French, English, Spanish, Italian) are downloaded through Helium services, which the user has to enable (to be checked after the build). The policy letting a school forbid it is still to be tried.
+**Status on 1 January 2027:** built into the compiled browser, where it starts (automated headless check); **corrections not yet checked on screen in this build, and no release yet**. The spelling dictionaries (French, English, Spanish, Italian) are downloaded through Helium services, which the user has to enable (to be checked after the build). The policy letting a school forbid it is still to be tried.
 
 <p align="center"><img src="docs/captures/correcteur.png" alt="Correcting a French mistake" width="85%"></p>
 
@@ -108,7 +108,7 @@ The block list is indicative and incomplete: it does not replace network filteri
 ## GDPR
 
 - OrbaScape adds no telemetry, no account and no Orba server.
-- **Some outgoing connections remain**: Helium contacts Google for extension updates and adtidy.org for filter lists; Pix Companion comes from the Chrome Web Store; searches go to Startpage or DuckDuckGo.
+- **Some outgoing connections remain**: Helium contacts Google for extension updates and adtidy.org for filter lists; Pix Companion comes from the Chrome Web Store; searches go to Startpage.
 - A browser alone does not make a school compliant: it **helps compliance**. The privacy notice is still to be written.
 
 ## Known limits
