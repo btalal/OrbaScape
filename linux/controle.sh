@@ -20,6 +20,7 @@ SOURCES=(ui/color/ref_color_mixer.cc ui/views/layout/layout_provider.cc ui/views
     chrome/browser/extensions/external_provider_impl.cc chrome/browser/extensions/component_extensions_allowlist/allowlist.cc
     chrome/browser/extensions/chrome_component_extension_resource_manager.cc chrome/common/chrome_paths_linux.cc)
 cd "$_src_dir"
+export SISO_PATH="$_src_dir/third_party/siso/cipd/siso"
 cibles=()
 for f in "${SOURCES[@]}"; do cibles+=("../../$f^"); done
 # -k 0 : continuer apres une erreur pour les voir toutes d'un coup.
