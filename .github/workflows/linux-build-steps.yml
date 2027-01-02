@@ -1,0 +1,251 @@
+name: Building OrbaScape for Linux
+
+defaults:
+  run:
+    shell: bash
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  ARCH: x86_64
+
+jobs:
+  prep:
+    name: Prepare resources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v5
+        with:
+          context: ./docker
+          file: ./docker/build.Dockerfile
+          tags: chromium-builder:trixie-slim
+          outputs: type=docker,dest=/tmp/chromium-builder.tar
+          cache-from: type=gha
+          cache-to: type=gha,mode=max,ignore-error=true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docker-image-x86_64
+          path: /tmp/chromium-builder.tar
+          retention-days: 1
+      - name: Prepare build tree
+        uses: ./.github/actions/build
+        with:
+          prepare-only: true
+
+  build_part_01:
+    runs-on: ubuntu-latest
+    needs: prep
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_02:
+    runs-on: ubuntu-latest
+    needs: build_part_01
+    if: needs.build_part_01.outputs.status == 'running'
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_03:
+    runs-on: ubuntu-latest
+    needs: build_part_02
+    if: needs.build_part_02.outputs.status == 'running'
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_04:
+    runs-on: ubuntu-latest
+    needs: build_part_03
+    if: needs.build_part_03.outputs.status == 'running'
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_05:
+    runs-on: ubuntu-latest
+    needs: build_part_04
+    if: needs.build_part_04.outputs.status == 'running'
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_06:
+    runs-on: ubuntu-latest
+    needs: build_part_05
+    if: needs.build_part_05.outputs.status == 'running'
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_07:
+    runs-on: ubuntu-latest
+    needs: build_part_06
+    if: needs.build_part_06.outputs.status == 'running'
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_08:
+    runs-on: ubuntu-latest
+    needs: build_part_07
+    if: needs.build_part_07.outputs.status == 'running'
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_09:
+    runs-on: ubuntu-latest
+    needs: build_part_08
+    if: needs.build_part_08.outputs.status == 'running'
+    outputs:
+      status: ${{ steps.build.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        id: build
+
+  build_part_10:
+    runs-on: ubuntu-latest
+    needs: build_part_09
+    if: needs.build_part_09.outputs.status == 'running'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: ./.github/actions/build
+        with: { final: true }
+
+  package:
+    runs-on: ubuntu-latest
+    needs: build_part_10
+    if: >-
+      ${{ !cancelled() && !failure()
+      && contains(fromJSON('["success", "skipped"]'), needs.build_part_10.result) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: imputnet/helium-linux
+          ref: d55d89c9b21acbdddcf142ea32abcda4f83201dd # 0.23.4.1
+          submodules: true
+      - uses: actions/checkout@v4
+        with: { path: _orbascape }
+      - run: python3 _orbascape/linux/brancher.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-cache-x86_64
+          path: .github/cache/
+      - run: bash ./.github/scripts/import-cache.sh
+      - run: python3 _orbascape/linux/paquet.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbascape-linux-x86_64
+          path: build/release/orbascape-*.tar.xz
+          if-no-files-found: error
+          compression-level: 0
